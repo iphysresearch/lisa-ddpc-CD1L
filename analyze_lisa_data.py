@@ -345,9 +345,9 @@ class LISADataAnalyzer:
 
         plt.figure(figsize=(12, 6))
         plt.plot(time, data, linewidth=0.5)
-        plt.xlabel('时间 (s)')
-        plt.ylabel('幅度')
-        plt.title(f'TDI通道 {channel} 时间序列')
+        plt.xlabel('Time (s)')
+        plt.ylabel('Amplitude')
+        plt.title(f'TDI Channel {channel} Time Series')
         plt.grid(True, alpha=0.3)
 
         if save_path:
@@ -377,9 +377,9 @@ class LISADataAnalyzer:
             freqs, psd = self.compute_psd(channel, segment_length)
             plt.loglog(freqs, np.sqrt(psd), label=channel, alpha=0.8)
 
-        plt.xlabel('频率 (Hz)')
-        plt.ylabel('振幅谱密度 (1/√Hz)')
-        plt.title('TDI通道功率谱密度')
+        plt.xlabel('Frequency (Hz)')
+        plt.ylabel('Amplitude Spectral Density (1/√Hz)')
+        plt.title('TDI Channel Power Spectral Density')
         plt.legend()
         plt.grid(True, alpha=0.3, which='both')
 
@@ -401,54 +401,54 @@ class LISADataAnalyzer:
         """
         fig = plt.figure(figsize=(14, 10))
 
-        # 3D轨道图
+        # 3D orbit plot
         ax1 = fig.add_subplot(221, projection='3d')
         for sc in [1, 2, 3]:
             orbit = self.get_orbit_data(sc)
             pos = orbit['position']
             ax1.plot(pos[:, 0]/1e11, pos[:, 1]/1e11, pos[:, 2]/1e11,
                     label=f'SC{sc}', alpha=0.7)
-        ax1.set_xlabel('X (10¹¹ m)')
-        ax1.set_ylabel('Y (10¹¹ m)')
-        ax1.set_zlabel('Z (10¹¹ m)')
-        ax1.set_title('3D轨道')
+        ax1.set_xlabel('X (10^11 m)')
+        ax1.set_ylabel('Y (10^11 m)')
+        ax1.set_zlabel('Z (10^11 m)')
+        ax1.set_title('3D Orbit')
         ax1.legend()
 
-        # XY平面投影
+        # XY plane projection
         ax2 = fig.add_subplot(222)
         for sc in [1, 2, 3]:
             orbit = self.get_orbit_data(sc)
             pos = orbit['position']
             ax2.plot(pos[:, 0]/1e11, pos[:, 1]/1e11, label=f'SC{sc}', alpha=0.7)
-        ax2.set_xlabel('X (10¹¹ m)')
-        ax2.set_ylabel('Y (10¹¹ m)')
-        ax2.set_title('XY平面投影')
+        ax2.set_xlabel('X (10^11 m)')
+        ax2.set_ylabel('Y (10^11 m)')
+        ax2.set_title('XY Plane Projection')
         ax2.legend()
         ax2.grid(True, alpha=0.3)
         ax2.axis('equal')
 
-        # XZ平面投影
+        # XZ plane projection
         ax3 = fig.add_subplot(223)
         for sc in [1, 2, 3]:
             orbit = self.get_orbit_data(sc)
             pos = orbit['position']
             ax3.plot(pos[:, 0]/1e11, pos[:, 2]/1e11, label=f'SC{sc}', alpha=0.7)
-        ax3.set_xlabel('X (10¹¹ m)')
-        ax3.set_ylabel('Z (10¹¹ m)')
-        ax3.set_title('XZ平面投影')
+        ax3.set_xlabel('X (10^11 m)')
+        ax3.set_ylabel('Z (10^11 m)')
+        ax3.set_title('XZ Plane Projection')
         ax3.legend()
         ax3.grid(True, alpha=0.3)
         ax3.axis('equal')
 
-        # YZ平面投影
+        # YZ plane projection
         ax4 = fig.add_subplot(224)
         for sc in [1, 2, 3]:
             orbit = self.get_orbit_data(sc)
             pos = orbit['position']
             ax4.plot(pos[:, 1]/1e11, pos[:, 2]/1e11, label=f'SC{sc}', alpha=0.7)
-        ax4.set_xlabel('Y (10¹¹ m)')
-        ax4.set_ylabel('Z (10¹¹ m)')
-        ax4.set_title('YZ平面投影')
+        ax4.set_xlabel('Y (10^11 m)')
+        ax4.set_ylabel('Z (10^11 m)')
+        ax4.set_title('YZ Plane Projection')
         ax4.legend()
         ax4.grid(True, alpha=0.3)
         ax4.axis('equal')
